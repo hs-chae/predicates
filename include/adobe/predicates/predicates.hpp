@@ -15,6 +15,7 @@ namespace adobe::predicates {
 
 using REAL = double;
 
+// Initialize once before any predicate call.
 void exactinit();
 
 REAL orient2d(const REAL* pa, const REAL* pb, const REAL* pc);

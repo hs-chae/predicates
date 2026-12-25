@@ -22,6 +22,12 @@ Possible improvements include:
 - Precompute constants at compile time instead of calling `exactinit`.
 - General maintenance.
 
+## Usage
+
+Call `adobe::predicates::exactinit()` once before calling a predicate. Use round-to-nearest arithmetic and compile the implementation without implicit floating-point contraction; the CMake target sets this flag on supported GCC and Clang compilers.
+
+For `orient2d(a, b, c)`, counterclockwise points such as `(0,0), (1,0), (0,1)` give a positive value; reversing the first two points gives a negative value, and collinear points give zero. Use the sign of the result.
+
 ## Licensing
 
 The original code has been placed in the public domain by the author, Jonathan Richard Shewchuk, as stated on the [original website](https://www.cs.cmu.edu/~quake/robust.html). This repository is licensed under the [MIT License](LICENSE).
